@@ -1,0 +1,387 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="UK Test Kurdish" />
+  <title>Life in the UK Test — EN / KU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #1a2642;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #ef4444;
+      --gold: #f59e0b;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+      padding-bottom: 40px;
+    }
+    .rtl {
+      direction: rtl;
+      font-family: 'Vazirmatn', sans-serif;
+      text-align: right;
+    }
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    header {
+      background: linear-gradient(135deg, #172554, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub-ku { color: var(--accent); font-size: 0.95rem; margin-top: 4px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .badge.unlocked {
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--accent-2);
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', 'Vazirmatn', sans-serif;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #04101f;
+      border: none;
+    }
+    button.vip-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #111827;
+      border: none;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .q-en { font-size: 1.05rem; font-weight: 600; line-height: 1.5; }
+    .q-ku {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      color: #bae6fd;
+      font-size: 0.98rem;
+      line-height: 1.7;
+    }
+    .options { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+    .opt {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+    }
+    .opt.correct { border-color: var(--accent-2); background: rgba(34,197,94,0.16); }
+    .opt.wrong { border-color: var(--danger); background: rgba(239,68,68,0.16); }
+    .opt-ku { margin-top: 6px; color: #cbd5e1; font-size: 0.9rem; }
+    .exp {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(56,189,248,0.08);
+      border: 1px solid rgba(56,189,248,0.25);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .vip-box {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.95rem;
+    }
+    .hidden { display: none; }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="top-row">
+        <div>
+          <h1>Life in the UK Test</h1>
+          <div class="sub-ku rtl">تاقیکردنەوەی ژیان لە بەریتانیا — ئینگلیزی و کوردی</div>
+        </div>
+        <div id="vipBadge" class="badge rtl">🔒 بەشی خۆڕایی</div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <button id="toggleKuBtn" onclick="toggleKurdish()">
+        <span class="rtl">🌐 وەرگێڕانی کوردی: چالاک</span>
+      </button>
+      <button class="vip-btn" onclick="toggleVipPanel()">
+        <span class="rtl">🔑 کردنەوەی VIP</span>
+      </button>
+    </div>
+
+    <div id="vipPanel" class="card hidden">
+      <div class="rtl" style="font-weight:700; margin-bottom:6px;">چالاککردنی کۆدی VIP بۆ کردنەوەی هەموو پرسیارەکان</div>
+      <div class="rtl" style="color:var(--muted); font-size:0.88rem;">کۆدی تاقیکردنەوە: <strong>UK2026</strong></div>
+      <div class="vip-box">
+        <input id="vipInput" type="text" placeholder="Enter VIP code (e.g. UK2026)" />
+        <button class="primary" onclick="unlockVip()"><span class="rtl">چالاک بکە</span></button>
+      </div>
+      <div id="vipMsg" class="rtl" style="margin-top:8px; font-size:0.88rem;"></div>
+    </div>
+
+    <div id="quizCard" class="card">
+      <div class="meta">
+        <span id="qCounter">Question 1</span>
+        <span id="scoreCounter">Score: 0</span>
+      </div>
+      <div id="qEn" class="q-en"></div>
+      <div id="qKu" class="q-ku rtl"></div>
+      <div id="optionsBox" class="options"></div>
+      <div id="expBox" class="exp hidden"></div>
+      <div class="nav-row">
+        <button onclick="prevQ()"><span class="rtl">پێشوو</span></button>
+        <button class="primary" onclick="nextQ()"><span class="rtl">دواتر</span></button>
+      </div>
+    </div>
+
+    <div class="card rtl">
+      <div style="font-weight:700; margin-bottom:6px;">چۆن بیکەیتە ئەپ لەسەر ئایفۆنەکەت؟</div>
+      <div style="color:var(--muted); font-size:0.9rem; line-height:1.7;">
+        دوای ئەوەی وێبسایتەکەمان خستە سەر ئینتەرنێت (Netlify یان Vercel)، لە <strong>Safari</strong> بیکەرەوە، دوگمەی <strong>Share</strong> دابگرە و <strong>Add to Home Screen</strong> هەڵبژێرە.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const VIP_CODE = "UK2026";
+    let showKu = true;
+    let isVip = localStorage.getItem("uk_vip_unlocked") === "true";
+    let idx = 0;
+    let score = 0;
+    const answered = {};
+
+    const questions = [
+      {
+        free: true,
+        en: "Which of the following is a fundamental principle of British life?",
+        ku: "کام لەمانەی خوارەوە بنەمایەکی سەرەکی ژیانە لە بەریتانیا؟",
+        options: [
+          { en: "The rule of law", ku: "سەروەری یاسا", correct: true },
+          { en: "Compulsory military service", ku: "خزمەتی سەربازی زۆرەملێ", correct: false },
+          { en: "One state religion for everyone", ku: "یەک ئایینی فەرمی بۆ هەمووان", correct: false }
+        ],
+        expEn: "Democracy, the rule of law, individual liberty, tolerance, and participation in community life are core British principles.",
+        expKu: "دیموکراسی، سەروەری یاسا، ئازادی تاکەکەسی، لێبوردەیی و بەشداریکردن لە کۆمەڵگە بنەما سەرەکییەکانی بەریتانیان."
+      },
+      {
+        free: true,
+        en: "What is the capital city of Scotland?",
+        ku: "پایتەختی سکۆتلەندا چییە؟",
+        options: [
+          { en: "Glasgow", ku: "گلاسکۆ", correct: false },
+          { en: "Edinburgh", ku: "ئێدینبەرە", correct: true },
+          { en: "Cardiff", ku: "کاردیف", correct: false }
+        ],
+        expEn: "Edinburgh is the capital city of Scotland; Cardiff is in Wales.",
+        expKu: "ئێدینبەرە پایتەختی سکۆتلەندایە؛ کاردیف پایتەختی وێڵزە."
+      },
+      {
+        free: false,
+        en: "How many members sit in the House of Commons?",
+        ku: "چەند ئەندام لە ئەنجومەنی گشتی (House of Commons) دادەنیشن؟",
+        options: [
+          { en: "Around 650 MPs", ku: "نزیکەی ٦٥٠ پەرلەمانتار", correct: true },
+          { en: "100 MPs", ku: "١٠٠ پەرلەمانتار", correct: false },
+          { en: "1,200 MPs", ku: "١,٢٠٠ پەرلەمانتار", correct: false }
+        ],
+        expEn: "Members of Parliament (MPs) are elected to represent constituencies in the House of Commons.",
+        expKu: "ئەندامانی پەرلەمان (MPs) بە هەڵبژاردن هەڵدەبژێردرێن بۆ نوێنەرایەتی ناوچەکانیان لە House of Commons."
+      },
+      {
+        free: false,
+        en: "When is Remembrance Day observed in the UK?",
+        ku: "ڕۆژی یادکردنەوە (Remembrance Day) لە بەریتانیا کەیە؟",
+        options: [
+          { en: "11 November", ku: "١١ی نۆڤەمبەر", correct: true },
+          { en: "25 December", ku: "٢٥ی دیسەمبەر", correct: false },
+          { en: "1 May", ku: "١ی مایۆ", correct: false }
+        ],
+        expEn: "Remembrance Day is held on 11 November to remember those who died in service.",
+        expKu: "ڕۆژی یادکردنەوە لە ١١ی نۆڤەمبەر بەڕێوەدەچێت بۆ ڕێزگرتن لە قوربانیانی جەنگ."
+      }
+    ];
+
+    function updateBadge() {
+      const b = document.getElementById("vipBadge");
+      if (isVip) {
+        b.textContent = "👑 VIP چالاکە";
+        b.classList.add("unlocked");
+      } else {
+        b.textContent = "🔒 بەشی خۆڕایی";
+        b.classList.remove("unlocked");
+      }
+    }
+
+    function toggleKurdish() {
+      showKu = !showKu;
+      document.getElementById("toggleKuBtn").innerHTML =
+        `<span class="rtl">🌐 وەرگێڕانی کوردی: ${showKu ? "چالاک" : "داخراو"}</span>`;
+      renderQ();
+    }
+
+    function toggleVipPanel() {
+      document.getElementById("vipPanel").classList.toggle("hidden");
+    }
+
+    function unlockVip() {
+      const val = document.getElementById("vipInput").value.trim().toUpperCase();
+      const msg = document.getElementById("vipMsg");
+      if (val === VIP_CODE) {
+        isVip = true;
+        localStorage.setItem("uk_vip_unlocked", "true");
+        msg.style.color = "#22c55e";
+        msg.textContent = "✅ پیرۆزە! کۆدی VIP بە سەرکەوتوویی چالاک کرا.";
+        updateBadge();
+        renderQ();
+      } else {
+        msg.style.color = "#ef4444";
+        msg.textContent = "❌ کۆدەکە هەڵەیە. تاقی بکەرەوە بە: UK2026";
+      }
+    }
+
+    function renderQ() {
+      const q = questions[idx];
+      const locked = !q.free && !isVip;
+      document.getElementById("qCounter").textContent = `Question ${idx + 1} / ${questions.length}`;
+      document.getElementById("scoreCounter").textContent = `Score: ${score}`;
+      document.getElementById("qEn").textContent = locked ? "🔒 VIP Question — Unlock with code UK2026" : q.en;
+
+      const kuEl = document.getElementById("qKu");
+      if (!showKu) {
+        kuEl.classList.add("hidden");
+      } else {
+        kuEl.classList.remove("hidden");
+        kuEl.textContent = locked ? "🔒 ئەم پرسیارە تایبەتە بە VIP — بە کۆدی UK2026 بیکەرەوە" : q.ku;
+      }
+
+      const optBox = document.getElementById("optionsBox");
+      optBox.innerHTML = "";
+      const expBox = document.getElementById("expBox");
+      expBox.classList.add("hidden");
+
+      if (locked) {
+        optBox.innerHTML = `<button class="vip-btn" onclick="toggleVipPanel()"><span class="rtl">🔑 کردنەوەی VIP بۆ بینینی ئەم پرسیارە</span></button>`;
+        return;
+      }
+
+      q.options.forEach((opt, oIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt";
+        if (answered[idx] !== undefined) {
+          if (opt.correct) btn.classList.add("correct");
+          else if (answered[idx] === oIdx) btn.classList.add("wrong");
+        }
+        btn.innerHTML = `<div>${opt.en}</div>${showKu ? `<div class="opt-ku rtl">${opt.ku}</div>` : ""}`;
+        btn.onclick = () => selectOpt(oIdx);
+        optBox.appendChild(btn);
+      });
+
+      if (answered[idx] !== undefined) {
+        expBox.classList.remove("hidden");
+        expBox.innerHTML = `<div>${q.expEn}</div>${showKu ? `<div class="q-ku rtl" style="margin-top:6px;">${q.expKu}</div>` : ""}`;
+      }
+    }
+
+    function selectOpt(oIdx) {
+      if (answered[idx] !== undefined) return;
+      answered[idx] = oIdx;
+      if (questions[idx].options[oIdx].correct) score++;
+      renderQ();
+    }
+
+    function nextQ() {
+      if (idx < questions.length - 1) { idx++; renderQ(); }
+    }
+
+    function prevQ() {
+      if (idx > 0) { idx--; renderQ(); }
+    }
+
+    updateBadge();
+    renderQ();
+  </script>
+</body>
+</html>
+
+#Uk-app
